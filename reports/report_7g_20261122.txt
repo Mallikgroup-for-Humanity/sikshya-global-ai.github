@@ -1,0 +1,9 @@
+=== MALLIK AGENT v2.4 | 7G & LLM HARNESS REPORT ===
+Timestamp : 2026-11-22 15:39:02 +04
+Workspace : /data/data/com.termux/files/home/sikshya-global-ai
+Local LLM : OFFLINE
+Cloud API : UNREACHABLE (<urlopen error unknown url type: [https>)
+Env Keys  : MALLIK_GROUP_API_KEY=SET, GEMINI_API_KEY=SET, OPENAI_API_KEY=SET
+Python    : fast_io.py, hybrid_ai.py, hyper_io.py, main.py, mallik_agent.py
+Web/7G    : index.html
+==========================================================
