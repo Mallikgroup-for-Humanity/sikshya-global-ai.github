@@ -1,0 +1,14 @@
+name: Sikshya Global AI - Validate
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required files exist
+        run: test -f index.html && test -f README.md && test -f LICENSE
