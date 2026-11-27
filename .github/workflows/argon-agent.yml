@@ -1,0 +1,46 @@
+name: Argon Autonomous Agent
+
+on:
+  issues:
+    types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Direct task instruction for Argon Agent"
+        required: true
+        default: "Audit repository health and improve documentation"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  argon-autonomous-worker:
+    if: github.actor != 'argon-agent[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install --quiet google-genai
+
+      - name: Execute Argon Autonomous Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          DISPATCH_TASK: ${{ github.event.inputs.task }}
+          REPO_NAME: ${{ github.repository }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 scripts/argon_agent.py
