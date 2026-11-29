@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sikshya Global AI | Mallik Group 7G Creator Studio &amp; Neuro-Engine</title>
+<meta name="description" content="Free universal education AI &amp; creator studio by Niraj Mallik — Mallik Group 7G Architecture.">
+<meta name="theme-color" content="#050912">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sikshya AI">
+
+<!--
+  ============================================================================
+  Sikshya Global AI — 7G Creator Studio
+  Copyright (c) 2026 Niraj Mallik (Mallik Group)
+
+  Released under the MIT License. Full text available in-app (footer → MIT License)
+  and at https://opensource.org/licenses/MIT
+  ============================================================================
+-->
+
+<link rel="icon" id="dynamicFavicon" type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050912'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23ffd700'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='10' fill='none' stroke='%2300f2fe' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='10' ry='24' fill='none' stroke='%2300f2fe' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="manifest" id="dynamicPWAManifest">
+
+<!-- Dependencies -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --brand-gold: #ffd700;
+        --brand-cyan: #00f2fe;
+        --brand-blue: #4facfe;
+        --creator-purple: #a855f7;
+        --bg-deep: #050912;
+        --card-glass: rgba(13, 21, 39, 0.9);
+    }
+
+    * { -webkit-tap-highlight-color: transparent; }
+
+    body {
+        background-color: var(--bg-deep);
+        color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+        min-height: 100dvh;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+            linear-gradient(135deg, rgba(5, 9, 18, 0.96), rgba(15, 23, 42, 0.93)),
+            url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 100 100'><text x='50%' y='50%' font-size='70' text-anchor='middle' dominant-baseline='central' fill='rgba(255,255,255,0.02)'>🏔️</text></svg>");
+        background-repeat: repeat;
+        background-size: 260px 260px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    #mallik-splash {
+        position: fixed; inset: 0; z-index: 99999;
+        background: #050912;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        transition: opacity .7s ease, visibility .7s ease;
+    }
+    #mallik-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo {
+        width: 130px; height: 130px; border-radius: 50%;
+        border: 2px solid var(--brand-gold);
+        padding: 4px; object-fit: cover;
+        animation: splashPulse 2s ease-in-out infinite;
+        box-shadow: 0 0 30px rgba(255, 215, 0, .3);
+    }
+    @keyframes splashPulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50%      { transform: scale(1.06); opacity: .82; }
+    }
+    .splash-bar { width: 180px; height: 3px; border-radius: 99px; background: #1e293b; overflow: hidden; }
+    .splash-bar > i { display: block; height: 100%; width: 0; border-radius: 99px;
+        background: linear-gradient(90deg, var(--brand-cyan), var(--brand-gold));
+        transition: width .35s ease; }
+
+    .glass-card {
+        background: var(--card-glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .08);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    }
+
+    .nav-tab.nav-tab-active {
+        background-image: linear-gradient(135deg, #00f2fe, #4facfe);
+        background-color: transparent;
+        color: #050912;
+        font-weight: 800;
+        box-shadow: 0 4px 20px rgba(0, 242, 254, .35);
+    }
+    .nav-tab.nav-tab-active.is-creator {
+        background-image: linear-gradient(135deg, #a855f7, #6366f1);
+        color: #ffffff;
+        box-shadow: 0 4px 20px rgba(168, 85, 247, .38);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    .neural-glow { animation: neuralGlow 2s ease-in-out infinite alternate; }
+    @keyframes neuralGlow {
+        from { box-shadow: 0 0 5px rgba(0, 242, 254, .18); }
+        to   { box-shadow: 0 0 20px rgba(0, 242, 254, .55); }
+    }
+    .modal-overlay { background: rgba(5, 9, 18, .9); backdrop-filter: blur(10px); }
+
+    .typing-dots span {
+        display: inline-block; width: 5px; height: 5px; margin: 0 1px;
+        background: #22d3ee; border-radius: 50%;
+        animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: .15s; }
+    .typing-dots span:nth-child(3) { animation-delay: .3s; }
+    @keyframes typingBounce {
+        0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+        30%           { transform: translateY(-4px); opacity: 1; }
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--brand-cyan);
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+    .skip-link {
+        position: absolute; left: -9999px; top: 0; z-index: 100000;
+        background: #00f2fe; color: #050912; padding: 10px 16px;
+        border-radius: 0 0 10px 0; font-weight: 700; font-size: 12px;
+    }
+    .skip-link:focus { left: 0; }
+
+    html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .001ms !important;
+        }
+    }
+
+    #video-canvas {
+        width: 100%; height: auto; display: block;
+        border-radius: 14px; background: #050912;
+        border: 1px solid rgba(168, 85, 247, .35);
+    }
+
+    select#language option { background: #0f172a; color: #fff; }
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+<a href="#app-main" class="skip-link">Skip to main content</a>
+
+<!-- ============================= SPLASH ============================= -->
+<div id="mallik-splash" role="status" aria-live="polite">
+    <div class="splash-logo bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center">
+        <i class="fa-solid fa-atom text-5xl text-yellow-400" aria-hidden="true"></i>
+    </div>
+    <h2 class="mt-6 text-xl font-extrabold tracking-[0.2em] text-white uppercase">Sikshya Global AI</h2>
+    <p id="splash-status" class="mt-2 text-[11px] text-cyan-400 font-mono tracking-widest">INITIALIZING MALLIK 7G NEURO-ENGINE...</p>
+    <div class="splash-bar mt-4"><i id="splash-progress"></i></div>
+</div>
+
+<!-- ============================= GATE ============================= -->
+<div id="quantum-gate" class="fixed inset-0 z-50 modal-overlay flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 md:p-8 max-w-md w-full border border-cyan-500/40 text-center relative shadow-2xl">
+        <div class="w-20 h-20 rounded-full border-2 border-yellow-400 mx-auto mb-4 bg-slate-900 flex items-center justify-center shadow-lg shadow-yellow-500/20">
+            <i class="fa-solid fa-atom text-3xl text-yellow-400" aria-hidden="true"></i>
+        </div>
+        <h2 class="text-lg font-bold text-white mb-1" data-i18n="gate_title">Sikshya Global AI — 7G Gate</h2>
+        <p class="text-xs text-slate-400 mb-5" data-i18n="gate_sub">Quantum Key Gen v7.5 • Secure Access Portal</p>
+
+        <form id="gate-form" class="space-y-3 text-left mb-5" novalidate>
+            <div>
+                <label for="reg-id" class="block text-[10px] text-cyan-400 font-bold uppercase mb-1" data-i18n="lbl_person_id">Student / Creator ID</label>
+                <input type="text" id="reg-id" autocomplete="username" required
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:border-cyan-500 outline-none transition-colors"
+                       value="SK-CREATOR-2026">
+            </div>
+            <div>
+                <label for="reg-email" class="block text-[10px] text-cyan-400 font-bold uppercase mb-1" data-i18n="lbl_email">Gmail Address</label>
+                <input type="email" id="reg-email" autocomplete="email" required
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:border-cyan-500 outline-none transition-colors"
+                       value="nirajmallik143@gmail.com">
+            </div>
+            <div>
+                <label for="reg-phone" class="block text-[10px] text-cyan-400 font-bold uppercase mb-1" data-i18n="lbl_phone">Phone / WhatsApp Number</label>
+                <input type="tel" id="reg-phone" autocomplete="tel" required
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:border-cyan-500 outline-none transition-colors"
+                       value="+971502297451">
+            </div>
+        </form>
+
+        <div class="grid grid-cols-2 gap-3 mb-5">
+            <button type="button" id="btn-face" onclick="verifyBio('face')"
+                    class="bg-slate-900 border border-dashed border-slate-700 p-3 rounded-xl text-xs text-slate-300 font-semibold hover:border-cyan-500 transition-all">
+                <i class="fa-solid fa-face-smile text-cyan-400 mr-1" aria-hidden="true"></i> <span data-i18n="bio_face">Face Scan</span>
+            </button>
+            <button type="button" id="btn-fp" onclick="verifyBio('fp')"
+                    class="bg-slate-900 border border-dashed border-slate-700 p-3 rounded-xl text-xs text-slate-300 font-semibold hover:border-cyan-500 transition-all">
+                <i class="fa-solid fa-fingerprint text-cyan-400 mr-1" aria-hidden="true"></i> <span data-i18n="bio_fp">Fingerprint</span>
+            </button>
+        </div>
+
+        <button type="button" onclick="unlockSystem()"
+                class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs py-3.5 rounded-xl shadow-lg shadow-cyan-500/30 transition-all mb-2 active:scale-[.99]"
+                data-i18n="btn_unlock">UNLOCK QUANTUM SYSTEM</button>
+        <button type="button" onclick="unlockSystem(true)"
+                class="w-full bg-purple-600/20 border border-purple-500/40 hover:bg-purple-600/30 text-purple-300 font-bold text-xs py-2.5 rounded-xl transition-all"
+                data-i18n="btn_onetap"><i class="fa-solid fa-bolt mr-1" aria-hidden="true"></i> ONE-TAP INSTANT OPEN</button>
+    </div>
+</div>
+
+<!-- ============================= APP ============================= -->
+<div id="app-main" class="flex-1 w-full max-w-5xl mx-auto px-4 pt-4 pb-12 flex flex-col hidden">
+
+    <header class="w-full">
+        <div class="glass-card rounded-3xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-full border-2 border-yellow-500/50 p-1 flex-shrink-0 bg-slate-900 flex items-center justify-center">
+                    <i class="fa-solid fa-atom text-2xl text-yellow-400" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold text-white flex items-center flex-wrap gap-2">
+                        <span data-i18n="app_name">Sikshya Global AI</span>
+                        <span class="text-[9px] bg-purple-600 px-2 py-0.5 rounded font-mono">7G CREATOR STUDIO</span>
+                    </h1>
+                    <p class="text-xs text-slate-400" data-i18n="app_dev">Developed by Niraj Mallik (Mallik Group)</p>
+                    <div class="flex items-center gap-2 mt-1 px-2.5 py-0.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full w-max neural-glow">
+                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                        <span class="text-[8px] font-bold text-emerald-400 uppercase tracking-wider" data-i18n="neural_online">7G Neural Core: Online</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 justify-end">
+                <button type="button" onclick="triggerOneTapInstall()"
+                        class="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 text-white text-[11px] font-bold px-4 py-2.5 rounded-full transition-all shadow-lg shadow-cyan-500/20 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-down text-xs" aria-hidden="true"></i> <span data-i18n="install_btn">ONE-TAP INSTALL</span>
+                </button>
+                <button type="button" onclick="openSettings()" title="AI Settings" aria-label="AI Settings"
+                        class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold px-3 py-2.5 rounded-full transition-all">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </button>
+                <button type="button" onclick="lockSystem()" title="Lock System" aria-label="Lock System"
+                        class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold px-3 py-2.5 rounded-full transition-all">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800">
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-slate-800">
+                    <i class="fa-solid fa-globe text-yellow-400 text-xs" aria-hidden="true"></i>
+                    <label for="language" class="sr-only">Language</label>
+                    <select id="language" onchange="changeLang(this.value)"
+                            class="bg-transparent text-[11px] text-white focus:outline-none cursor-pointer">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="ne">🇳🇵 नेपाली</option>
+                        <option value="hi">🇮🇳 हिन्दी</option>
+                        <option value="bn">🇧🇩 বাংলা</option>
+                        <option value="ar">🇦🇪 العربية</option>
+                    </select>
+                </div>
+                <a href="https://wa.me/971502297451" target="_blank" rel="noopener noreferrer"
+                   class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 hover:bg-emerald-500/20 transition-all">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> +971502297451
+                </a>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-mono text-cyan-300" id="clock-npt" aria-live="off">--:--:-- NPT</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mt-4 flex gap-2 overflow-x-auto pb-2" aria-label="Sections">
+        <button type="button" onclick="setTab('coaching')" id="tab-coaching" data-tab="coaching" aria-controls="view-coaching"
+                class="nav-tab nav-tab-active px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all">
+            <i class="fa-solid fa-brain mr-1.5" aria-hidden="true"></i><span data-i18n="tab_ai">AI Coaching</span>
+        </button>
+        <button type="button" onclick="setTab('videos')" id="tab-videos" data-tab="videos" aria-controls="view-videos"
+                class="nav-tab bg-slate-800/50 hover:bg-slate-800 text-slate-400 font-bold px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all">
+            <i class="fa-solid fa-video mr-1.5" aria-hidden="true"></i><span data-i18n="tab_videos">Humanity Videos</span>
+        </button>
+        <button type="button" onclick="setTab('peer')" id="tab-peer" data-tab="peer" aria-controls="view-peer"
+                class="nav-tab bg-slate-800/50 hover:bg-slate-800 text-slate-400 font-bold px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all">
+            <i class="fa-solid fa-users mr-1.5" aria-hidden="true"></i><span data-i18n="tab_peer">Peer Solving</span>
+        </button>
+        <button type="button" onclick="setTab('emax')" id="tab-emax" data-tab="emax" aria-controls="view-emax"
+                class="nav-tab bg-slate-800/50 hover:bg-slate-800 text-slate-400 font-bold px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all">
+            <i class="fa-solid fa-trophy mr-1.5" aria-hidden="true"></i><span data-i18n="tab_emax">EMAX Arena</span>
+        </button>
+        <button type="button" onclick="setTab('creator')" id="tab-creator" data-tab="creator" aria-controls="view-creator"
+                class="nav-tab bg-purple-600/20 border border-purple-500/40 text-purple-300 font-bold px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all">
+            <i class="fa-solid fa-clapperboard mr-1.5" aria-hidden="true"></i><span data-i18n="tab_creator">Creator Studio</span>
+        </button>
+    </nav>
+
+    <!-- ===================== TAB 1 · AI COACHING ===================== -->
+    <section id="view-coaching" class="mt-4 space-y-4" role="tabpanel" aria-labelledby="tab-coaching">
+        <div class="glass-card rounded-3xl h-[560px] flex flex-col overflow-hidden border border-slate-800 shadow-2xl">
+            <div class="bg-slate-900/80 px-4 md:px-6 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></div>
+                    <span class="text-xs font-mono font-semibold text-white tracking-wider truncate" data-i18n="ai_title">Sikshya Neuro-Engine v7.5</span>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <button type="button" onclick="toggleVoiceAI()" id="voice-toggle-btn"
+                            class="bg-slate-800 hover:bg-slate-700 text-cyan-400 text-[11px] px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-microphone-slash" id="mic-icon" aria-hidden="true"></i>
+                        <span id="mic-status-text" data-i18n="voice_off">Voice AI: Off</span>
+                    </button>
+                    <button type="button" onclick="clearChat()"
+                            class="text-[11px] text-slate-400 hover:text-white transition-colors bg-slate-800 px-3 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-rotate-right mr-1" aria-hidden="true"></i><span data-i18n="reset">Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="chat-box" class="flex-1 p-4 md:p-6 overflow-y-auto space-y-4 text-sm" aria-live="polite">
+                <div class="bg-slate-800/50 p-4 md:p-5 rounded-2xl border-l-4 border-cyan-500 shadow-lg">
+                    <p class="font-bold text-cyan-400 text-xs tracking-wide">SIKSHYA AI (7G SOUL)</p>
+                    <p class="mt-2 text-slate-300 leading-relaxed" id="welcome-msg" data-i18n="welcome">Greetings, Learner! I am connected to the Mallik 7G Universal Education Neural Network. Ask me anything — I can also solve arithmetic instantly.</p>
+                </div>
+            </div>
+
+            <div class="px-4 py-2 bg-slate-900/40 border-t border-slate-800/60 flex gap-2 items-center">
+                <button type="button" onclick="triggerFileUpload()"
+                        class="bg-slate-800 hover:bg-slate-700 text-cyan-400 text-[11px] px-3 py-2 rounded-xl flex items-center gap-1.5 whitespace-nowrap transition-colors">
+                    <i class="fa-solid fa-file-arrow-up" aria-hidden="true"></i> <span data-i18n="upload_btn">Upload File</span>
+                </button>
+                <input type="file" id="hidden-file-input" class="hidden" onchange="handleFileUpload(event)"
+                       accept=".txt,.md,.csv,.json,.log,image/*">
+                <div class="text-[10px] text-slate-400 truncate hidden sm:block" data-i18n="upload_hint">Upload notes, text files or images</div>
+            </div>
+
+            <div class="p-4 bg-slate-950/80 border-t border-slate-800 flex gap-2 items-center">
+                <label for="user-input" class="sr-only">Your question</label>
+                <input id="user-input" type="text" autocomplete="off"
+                       data-i18n-ph="chat_placeholder" placeholder="Type your educational question here..."
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();askAI();}"
+                       class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-cyan-500 outline-none transition-all">
+                <button type="button" onclick="askAI()" aria-label="Send message"
+                        class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 w-12 h-12 rounded-xl flex items-center justify-center text-slate-950 shadow-lg shadow-cyan-500/20 active:scale-95 transition-all flex-shrink-0">
+                    <i class="fa-solid fa-paper-plane text-sm" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TAB 2 · VIDEOS ===================== -->
+    <section id="view-videos" class="mt-4 hidden space-y-4" role="tabpanel" aria-labelledby="tab-videos">
+        <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-video text-cyan-400" aria-hidden="true"></i>
+                <span data-i18n="vid_title">Global Positive Humanity Video Hub</span>
+            </h3>
+            <p class="text-xs text-slate-400 mb-6" data-i18n="vid_desc">Masterclass tutorials on life upgrades, online earning, and emergency disaster response. Hosted by Niraj Mallik &amp; Global Contributors.</p>
+
+            <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 mb-6">
+                <div class="relative w-full h-56 bg-slate-950 flex items-center justify-center overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&h=400&fit=crop"
+                         alt="7G Masterclass stream preview"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/700x400/0f172a/38bdf8?text=7G+Masterclass+Stream'"
+                         class="w-full h-full object-cover opacity-60">
+                    <button type="button" onclick="playMasterclassVideo()" aria-label="Play masterclass"
+                            class="absolute w-16 h-16 bg-cyan-400 rounded-full flex items-center justify-center text-slate-950 text-xl shadow-xl shadow-cyan-400/40 hover:scale-105 active:scale-95 transition-all">
+                        <i class="fa-solid fa-play ml-1" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h4 class="text-sm font-bold text-white" data-i18n="vid_name">Mastering Life Upgrade &amp; Online Earning Formula</h4>
+                    <p class="text-[11px] text-slate-400 mt-1" data-i18n="vid_sub">Hosted by Niraj Mallik • 7G Neural Stream</p>
+                </div>
+            </div>
+
+            <div id="published-videos" class="grid gap-3 sm:grid-cols-2 mb-6"></div>
+
+            <button type="button" onclick="setTab('creator')"
+                    class="w-full bg-purple-600/20 border border-purple-500/40 hover:bg-purple-600/30 text-purple-300 font-bold text-xs py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span data-i18n="btn_open_creator">Open Creator AI Generator &amp; Publish Video</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================== TAB 3 · PEER ===================== -->
+    <section id="view-peer" class="mt-4 hidden space-y-4" role="tabpanel" aria-labelledby="tab-peer">
+        <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <div class="flex items-start justify-between gap-3 mb-4 flex-wrap">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-users text-emerald-400" aria-hidden="true"></i>
+                        <span data-i18n="peer_title">Global Peer Problem-Solving Group</span>
+                    </h3>
+                    <p class="text-xs text-slate-400" data-i18n="peer_desc">Collaborate with 1,420+ active students worldwide. Post homework problems and voice notes.</p>
+                </div>
+                <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono px-3 py-1 rounded-full uppercase">1,420 Active</span>
+            </div>
+
+            <div id="peer-box" class="bg-slate-900/80 rounded-2xl p-4 h-72 overflow-y-auto space-y-3 mb-4 text-xs border border-slate-800" aria-live="polite">
+                <div class="p-3 bg-slate-950 rounded-xl border border-slate-800/80">
+                    <p class="font-bold text-cyan-400 mb-1">Aayush Sharma · Nepal CDC Moderator</p>
+                    <p class="text-slate-300">Welcome to the live problem-solving group! Post your math or physics questions here to collaborate.</p>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <label for="peer-input" class="sr-only">Share a problem</label>
+                <input id="peer-input" type="text" autocomplete="off"
+                       data-i18n-ph="peer_placeholder" placeholder="Share a homework problem with peers..."
+                       onkeydown="if(event.key==='Enter'){event.preventDefault();sendPeerMsg();}"
+                       class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:border-emerald-500 outline-none transition-colors">
+                <button type="button" onclick="sendPeerMsg()"
+                        class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md active:scale-95">
+                    <i class="fa-solid fa-share-nodes mr-1" aria-hidden="true"></i><span data-i18n="peer_send">Send</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TAB 4 · EMAX ===================== -->
+    <section id="view-emax" class="mt-4 hidden space-y-4" role="tabpanel" aria-labelledby="tab-emax">
+        <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-yellow-400" aria-hidden="true"></i>
+                        <span data-i18n="emax_title">EMAX Quantum Level Quiz Arena</span>
+                    </h3>
+                    <p class="text-xs text-slate-400" data-i18n="emax_desc">Answer quantum physics &amp; math problems correctly to level up your global rank.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
+                <div class="flex justify-between items-center mb-3 text-xs font-mono gap-2 flex-wrap">
+                    <span id="quiz-level-label" class="text-cyan-400 font-bold">LEVEL 1 · Quantum Novice</span>
+                    <span id="quiz-score-label" class="text-yellow-400 font-bold">Score: 0</span>
+                </div>
+                <p id="quiz-question" class="text-sm font-semibold text-white mb-4">Loading question…</p>
+                <div id="quiz-options" class="space-y-2"></div>
+                <div id="quiz-feedback" class="hidden mt-4 p-3 rounded-xl text-xs leading-relaxed"></div>
+                <button type="button" id="quiz-next" onclick="nextQuestion()"
+                        class="hidden mt-4 w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 text-slate-950 font-extrabold text-xs py-3 rounded-xl transition-all">
+                    <span data-i18n="quiz_next">NEXT QUESTION</span> <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TAB 5 · CREATOR STUDIO ===================== -->
+    <section id="view-creator" class="mt-4 hidden space-y-4" role="tabpanel" aria-labelledby="tab-creator">
+        <div class="glass-card p-6 rounded-3xl border border-purple-500/30 bg-gradient-to-br from-[#0d1527] to-[#160d26]">
+            <h3 class="text-base font-bold text-purple-300 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-clapperboard" aria-hidden="true"></i>
+                <span data-i18n="creator_title">Creator Studio &amp; AI Generation Hub</span>
+            </h3>
+            <p class="text-xs text-slate-400 mb-6" data-i18n="creator_desc">Generate video scripts, synthesize neural voices, create AI pictures, and publish directly to the Humanity Video Hub.</p>
+
+            <div class="space-y-4">
+
+                <div class="bg-slate-900/80 border border-purple-500/30 rounded-2xl p-4">
+                    <span class="text-[11px] text-purple-300 font-bold block mb-2 uppercase tracking-wide" data-i18n="step1">1. AI Script Generator</span>
+                    <label for="script-topic" class="sr-only">Script topic</label>
+                    <input type="text" id="script-topic"
+                           data-i18n-ph="ph_topic" placeholder="Topic (e.g., Quantum Physics &amp; Online Earning)"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-purple-500 outline-none mb-3 transition-colors">
+                    <button type="button" onclick="generateAIScript()"
+                            class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-md active:scale-95">
+                        <i class="fa-solid fa-pen-nib mr-1" aria-hidden="true"></i><span data-i18n="gen_script">Generate Script</span>
+                    </button>
+                    <label for="script-output" class="sr-only">Generated script</label>
+                    <textarea id="script-output" rows="4" data-i18n-ph="ph_script" placeholder="AI-generated script will appear here..."
+                              class="w-full mt-3 bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 outline-none focus:border-purple-500 transition-colors resize-y"></textarea>
+                </div>
+
+                <div class="bg-slate-900/80 border border-purple-500/30 rounded-2xl p-4">
+                    <span class="text-[11px] text-purple-300 font-bold block mb-2 uppercase tracking-wide" data-i18n="step2">2. AI Voice Synthesis</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="generateAIVoice()"
+                                class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-md active:scale-95">
+                            <i class="fa-solid fa-microphone-lines mr-1" aria-hidden="true"></i><span data-i18n="gen_voice">Speak Script</span>
+                        </button>
+                        <button type="button" onclick="stopVoice()"
+                                class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl transition-all">
+                            <i class="fa-solid fa-stop mr-1" aria-hidden="true"></i>Stop
+                        </button>
+                    </div>
+                    <p id="voice-status" class="text-[11px] text-slate-400 mt-2" data-i18n="voice_ready">Status: Ready for voice synthesis.</p>
+                </div>
+
+                <div class="bg-slate-900/80 border border-purple-500/30 rounded-2xl p-4">
+                    <span class="text-[11px] text-purple-300 font-bold block mb-2 uppercase tracking-wide" data-i18n="step3">3. AI Picture Generator</span>
+                    <label for="image-prompt" class="sr-only">Image prompt</label>
+                    <input type="text" id="image-prompt"
+                           data-i18n-ph="ph_image" placeholder="Image Prompt (e.g., Futuristic Himalayan Smart Classroom)"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:border-purple-500 outline-none mb-3 transition-colors">
+                    <button type="button" onclick="generateAIImage()"
+                            class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-md active:scale-95">
+                        <i class="fa-solid fa-image mr-1" aria-hidden="true"></i><span data-i18n="gen_image">Generate AI Image</span>
+                    </button>
+                    <div id="image-preview-box" class="mt-3 text-center"></div>
+                </div>
+
+                <div class="bg-slate-900/80 border border-purple-500/30 rounded-2xl p-4">
+                    <span class="text-[11px] text-purple-300 font-bold block mb-2 uppercase tracking-wide" data-i18n="step4">4. Picture → Cinematic Video</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="convertImageToVideo()"
+                                class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-md active:scale-95">
+                            <i class="fa-solid fa-film mr-1" aria-hidden="true"></i><span data-i18n="render_video">Render Cinematic Video</span>
+                        </button>
+                        <button type="button" onclick="downloadFrame()"
+                                class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs px-4 py-2 rounded-xl transition-all">
+                            <i class="fa-solid fa-download mr-1" aria-hidden="true"></i>Frame
+                        </button>
+                    </div>
+                    <p id="video-render-status" class="text-[11px] text-slate-400 mt-2">Status: Awaiting render queue.</p>
+                    <div id="video-preview-wrap" class="hidden mt-3">
+                        <canvas id="video-canvas" width="640" height="360" aria-label="Cinematic render preview"></canvas>
+                        <div class="h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                            <div id="render-progress" class="h-full w-0 bg-gradient-to-r from-purple-500 to-cyan-400 transition-[width] duration-100"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 · Publish (Humanity Hub + GitHub) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="publishToHub()"
+                            class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg shadow-purple-500/30 transition-all active:scale-[.99]">
+                        <i class="fa-solid fa-cloud-arrow-up mr-2" aria-hidden="true"></i>
+                        <span data-i18n="publish_btn">PUBLISH TO HUMANITY HUB</span>
+                    </button>
+                    <button type="button" onclick="ghPublishArtwork()"
+                            class="w-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition-all active:scale-[.99] border border-slate-700 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span data-i18n="publish_gh">PUSH TO GITHUB</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="p-6 text-center text-[10px] text-slate-500 border-t border-slate-900 mt-auto space-y-2">
+    <p data-i18n="footer_text">© 2026–2027 Mallik Group • Engineered by Niraj Mallik • 7G Humanity Architecture</p>
+    <p>
+        <button type="button" onclick="openLicense()" class="text-cyan-500 hover:text-cyan-300 underline underline-offset-2">MIT License</button>
+        <span class="mx-1">·</span>
+        <span>Copyright (c) 2026 Niraj Mallik</span>
+    </p>
+</footer>
+
+<!-- ============================= SETTINGS MODAL ============================= -->
+<div id="settings-modal" class="fixed inset-0 z-[60] modal-overlay hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-lg w-full border border-cyan-500/40 max-h-[92vh] overflow-y-auto">
+        <h3 class="text-sm font-bold text-white mb-1" data-i18n="settings_title">AI Engine Settings</h3>
+        <p class="text-[11px] text-slate-400 mb-4" data-i18n="api_key_hint">Optional: paste a Google Gemini API key to enable live cloud responses. Without a key the built-in offline tutor handles every question. The key is stored only in this browser.</p>
+
+        <label for="api-key-input" class="block text-[10px] text-cyan-400 font-bold uppercase mb-1" data-i18n="api_key_label">Gemini API Key</label>
+        <input type="password" id="api-key-input" autocomplete="off" placeholder="AIza..."
+               class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:border-cyan-500 outline-none mb-4">
+
+        <div class="border-t border-slate-800 pt-4 mt-4 mb-4 space-y-2">
+            <p class="text-[10px] text-cyan-400 font-bold uppercase tracking-wide" data-i18n="gh_settings">GitHub Publishing <span class="text-slate-500 normal-case font-normal">(optional)</span></p>
+            <label for="gh-token" class="sr-only">GitHub token</label>
+            <input type="password" id="gh-token" autocomplete="off"
+                   placeholder="Fine-grained token · Contents: Read and write"
+                   class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:border-cyan-500 outline-none">
+            <div class="grid grid-cols-2 gap-2">
+                <input id="gh-owner" placeholder="owner" aria-label="GitHub owner"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-500 outline-none">
+                <input id="gh-repo" placeholder="repo" aria-label="GitHub repo"
+                       class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-500 outline-none">
+            </div>
+            <input id="gh-branch" placeholder="main" value="main" aria-label="GitHub branch"
+                   class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-500 outline-none">
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="ghTest()"
+                        class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-[11px] py-2 rounded-xl transition-all" data-i18n="gh_test">Test</button>
+                <button type="button" onclick="ghPublishArtwork()"
+                        class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-[11px] py-2 rounded-xl transition-all" data-i18n="gh_publish">Publish Artwork</button>
+            </div>
+            <button type="button" onclick="ghPushApp()"
+                    class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-[11px] py-2 rounded-xl transition-all"
+                    data-i18n="gh_push_app">Push App HTML → index.html</button>
+        </div>
+
+        <div class="flex gap-2">
+            <button type="button" onclick="saveSettings()"
+                    class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl transition-all"
+                    data-i18n="save">SAVE</button>
+            <button type="button" onclick="closeSettings()"
+                    class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs py-2.5 rounded-xl transition-all"
+                    data-i18n="cancel">CANCEL</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================= LICENSE MODAL ============================= -->
+<div id="license-modal" class="fixed inset-0 z-[60] modal-overlay hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-lg w-full border border-slate-700 max-h-[80vh] overflow-y-auto">
+        <h3 class="text-sm font-bold text-white mb-3">MIT License</h3>
+        <pre class="text-[10px] leading-relaxed text-slate-400 whitespace-pre-wrap font-mono">MIT License
+
+Copyright (c) 2026 Niraj Mallik
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        <button type="button" onclick="document.getElementById('license-modal').classList.add('hidden');document.getElementById('license-modal').classList.remove('flex')"
+                class="mt-4 w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl transition-all"
+                data-i18n="close">CLOSE</button>
+    </div>
+</div>
+
+<!-- ============================= TOAST ============================= -->
+<div id="custom-toast" role="status" aria-live="polite"
+     class="fixed bottom-6 right-6 left-6 sm:left-auto z-[70] bg-slate-900 border border-cyan-500/40 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <i class="fa-solid fa-circle-check text-cyan-400 text-base flex-shrink-0" id="toast-icon" aria-hidden="true"></i>
+    <span id="toast-message">Notification message</span>
+</div>
+
+<script>
+/* ============================================================================
+   SIKSHYA GLOBAL AI — 7G CREATOR STUDIO
+   Copyright (c) 2026 Niraj Mallik (Mallik Group) — MIT License
+   ============================================================================ */
+(function () {
+    'use strict';
+
+    /* ------------------------------------------------------------------ *
+     * 0. Helpers
+     * ------------------------------------------------------------------ */
+    const $  = (sel, root) => (root || document).querySelector(sel);
+    const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+    function escapeHTML(str) {
+        return String(str).replace(/[&<>'"]/g, t => (
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t
+        ));
+    }
+
+    function formatMarkdown(text) {
+        return escapeHTML(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/`([^`]+)`/g, '<code class="bg-slate-900 px-1 rounded">$1</code>')
+            .replace(/\n/g, '<br>');
+    }
+
+    function utf8ToB64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (const b of bytes) bin += String.fromCharCode(b);
+        return btoa(bin);
+    }
+
+    function b64ToUtf8(b64) {
+        const bin = atob(String(b64).replace(/\s/g, ''));
+        return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 1. State
+     * ------------------------------------------------------------------ */
+    const STORAGE_KEY = 'sikshya_gemini_key';
+    const GH_KEY = 'sikshya_gh';
+
+    const state = {
+        lang: 'en',
+        apiKey: (() => { try { return localStorage.getItem(STORAGE_KEY) || ''; } catch (e) { return ''; } })(),
+        model: 'gemini-2.0-flash',
+        voiceActive: false,
+        imageDataUrl: null,
+        imagePrompt: '',
+        scriptText: '',
+        published: [],
+        peerIndex: 0,
+        quiz: { i: 0, score: 0, level: 1, streak: 0, locked: false }
+    };
+
+    const ghConfig = (() => {
+        try {
+            const raw = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
+            return {
+                token: raw.token || '',
+                owner: raw.owner || '',
+                repo: raw.repo || '',
+                branch: raw.branch || 'main'
+            };
+        } catch (e) {
+            return { token: '', owner: '', repo: '', branch: 'main' };
+        }
+    })();
+
+    function persistGh() {
+        try { localStorage.setItem(GH_KEY, JSON.stringify(ghConfig)); } catch (e) {}
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 2. Toast
+     * ------------------------------------------------------------------ */
+    let toastTimer = null;
+    function showToast(message, type) {
+        const toast = $('#custom-toast');
+        const icon  = $('#toast-icon');
+        const map = {
+            success: ['fa-circle-check', 'text-cyan-400'],
+            info:    ['fa-circle-info', 'text-blue-400'],
+            error:   ['fa-circle-exclamation', 'text-rose-400']
+        };
+        const [cls, color] = map[type] || map.success;
+        icon.className = 'fa-solid ' + cls + ' ' + color + ' text-base flex-shrink-0';
+        $('#toast-message').textContent = message;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3400);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 3. i18n
+     * ------------------------------------------------------------------ */
+    const translations = {
+        en: {
+            app_name: 'Sikshya Global AI',
+            app_dev: 'Developed by Niraj Mallik (Mallik Group)',
+            neural_online: '7G Neural Core: Online',
+            install_btn: 'ONE-TAP INSTALL',
+            gate_title: 'Sikshya Global AI — 7G Gate',
+            gate_sub: 'Quantum Key Gen v7.5 • Secure Access Portal',
+            lbl_person_id: 'Student / Creator ID',
+            lbl_email: 'Gmail Address',
+            lbl_phone: 'Phone / WhatsApp Number',
+            bio_face: 'Face Scan',
+            bio_fp: 'Fingerprint',
+            btn_unlock: 'UNLOCK QUANTUM SYSTEM',
+            btn_onetap: 'ONE-TAP INSTANT OPEN',
+            tab_ai: 'AI Coaching',
+            tab_videos: 'Humanity Videos',
+            tab_peer: 'Peer Solving',
+            tab_emax: 'EMAX Arena',
+            tab_creator: 'Creator Studio',
+            ai_title: 'Sikshya Neuro-Engine v7.5',
+            voice_off: 'Voice AI: Off',
+            voice_on: 'Voice AI: On',
+            reset: 'Reset',
+            welcome: 'Greetings, Learner! I am connected to the Mallik 7G Universal Education Neural Network. Ask me anything — I can also solve arithmetic instantly.',
+            upload_btn: 'Upload File',
+            upload_hint: 'Upload notes, text files or images',
+            chat_placeholder: 'Type your educational question here...',
+            vid_title: 'Global Positive Humanity Video Hub',
+            vid_desc: 'Masterclass tutorials on life upgrades, online earning, and emergency disaster response. Hosted by Niraj Mallik & Global Contributors.',
+            vid_name: 'Mastering Life Upgrade & Online Earning Formula',
+            vid_sub: 'Hosted by Niraj Mallik • 7G Neural Stream',
+            btn_open_creator: 'Open Creator AI Generator & Publish Video',
+            peer_title: 'Global Peer Problem-Solving Group',
+            peer_desc: 'Collaborate with 1,420+ active students worldwide. Post homework problems and voice notes.',
+            peer_placeholder: 'Share a homework problem with peers...',
+            peer_send: 'Send',
+            emax_title: 'EMAX Quantum Level Quiz Arena',
+            emax_desc: 'Answer quantum physics & math problems correctly to level up your global rank.',
+            quiz_next: 'NEXT QUESTION',
+            creator_title: 'Creator Studio & AI Generation Hub',
+            creator_desc: 'Generate video scripts, synthesize neural voices, create AI pictures, and publish directly to the Humanity Video Hub.',
+            step1: '1. AI Script Generator',
+            step2: '2. AI Voice Synthesis',
+            step3: '3. AI Picture Generator',
+            step4: '4. Picture → Cinematic Video',
+            ph_topic: 'Topic (e.g., Quantum Physics & Online Earning)',
+            ph_script: 'AI-generated script will appear here...',
+            ph_image: 'Image Prompt (e.g., Futuristic Himalayan Smart Classroom)',
+            gen_script: 'Generate Script',
+            gen_voice: 'Speak Script',
+            voice_ready: 'Status: Ready for voice synthesis.',
+            gen_image: 'Generate AI Image',
+            render_video: 'Render Cinematic Video',
+            publish_btn: 'PUBLISH TO HUMANITY HUB',
+            publish_gh: 'PUSH TO GITHUB',
+            settings_title: 'AI Engine Settings',
+            api_key_label: 'Gemini API Key',
+            api_key_hint: 'Optional: paste a Google Gemini API key to enable live cloud responses. Without a key the built-in offline tutor handles every question. The key is stored only in this browser.',
+            gh_settings: 'GitHub Publishing',
+            gh_test: 'Test',
+            gh_publish: 'Publish Artwork',
+            gh_push_app: 'Push App HTML → index.html',
+            save: 'SAVE',
+            cancel: 'CANCEL',
+            close: 'CLOSE',
+            footer_text: '© 2026–2027 Mallik Group • Engineered by Niraj Mallik • 7G Humanity Architecture'
+        },
+        ne: {
+            app_name: 'शिक्षा ग्लोबल एआई',
+            app_dev: 'निरज मल्लिक द्वारा विकसित (मल्लिक ग्रुप)',
+            neural_online: '७जी न्यूरल कोर: अनलाइन',
+            install_btn: 'एक ट्याप इन्स्टल',
+            gate_title: 'शिक्षा ग्लोबल एआई — ७जी गेट',
+            gate_sub: 'क्वान्टम कुञ्जी जेन v7.5 • सुरक्षित पहुँच पोर्टल',
+            lbl_person_id: 'विद्यार्थी / सिर्जनाकर्ता आईडी',
+            lbl_email: 'जिमेल ठेगाना',
+            lbl_phone: 'फोन / व्हाट्सएप नम्बर',
+            bio_face: 'अनुहार स्क्यान',
+            bio_fp: 'औंठाछाप',
+            btn_unlock: 'क्वान्टम प्रणाली अनलक गर्नुहोस्',
+            btn_onetap: 'एक ट्याप तुरुन्त खोल्नुहोस्',
+            tab_ai: 'एआई कोचिङ',
+            tab_videos: 'मानवता भिडियो',
+            tab_peer: 'सहकर्मी समाधान',
+            tab_emax: 'इम्याक्स एरिना',
+            tab_creator: 'सिर्जनाकर्ता स्टुडियो',
+            ai_title: 'शिक्षा न्यूरो-इन्जिन v7.5',
+            voice_off: 'भ्वाइस एआई: बन्द',
+            voice_on: 'भ्वाइस एआई: सक्रिय',
+            reset: 'रिसेट',
+            welcome: 'नमस्ते! म मल्लिक ७जी शिक्षा न्यूरल नेटवर्कसँग जोडिएको छु। तपाईंको प्रश्न सोध्नुहोस्।',
+            upload_btn: 'फाइल अपलोड',
+            chat_placeholder: 'तपाईंको प्रश्न यहाँ लेख्नुहोस्...',
+            vid_title: 'वैश्विक सकारात्मक मानवता भिडियो हब',
+            vid_desc: 'जीवन सुधार, अनलाइन आम्दानी र आपतकालीन प्रतिक्रियाबारे मास्टरक्लास।',
+            peer_title: 'वैश्विक सहकर्मी समस्या समाधान समूह',
+            emax_title: 'इम्याक्स क्वान्टम लेभल क्विज एरिना',
+            settings_title: 'एआई इन्जिन सेटिङ',
+            save: 'सुरक्षित',
+            cancel: 'रद्द',
+            close: 'बन्द'
+        },
+        hi: {
+            app_name: 'शिक्षा ग्लोबल एआई',
+            app_dev: 'नीरज मल्लिक द्वारा विकसित (मल्लिक ग्रुप)',
+            neural_online: '7G न्यूरल कोर: ऑनलाइन',
+            install_btn: 'वन-टैप इंस्टॉल',
+            gate_title: 'शिक्षा ग्लोबल एआई — 7G गेट',
+            gate_sub: 'क्वांटम की जेन v7.5 • सुरक्षित एक्सेस पोर्टल',
+            lbl_person_id: 'छात्र / क्रिएटर आईडी',
+            lbl_email: 'जीमेल पता',
+            lbl_phone: 'फोन / व्हाट्सएप नंबर',
+            bio_face: 'फेस स्कैन',
+            bio_fp: 'फिंगरप्रिंट',
+            btn_unlock: 'क्वांटम सिस्टम अनलॉक करें',
+            btn_onetap: 'एक-टैप त्वरित खोलें',
+            tab_ai: 'एआई कोचिंग',
+            tab_videos: 'मानवता वीडियो',
+            tab_peer: 'पीयर सॉल्विंग',
+            tab_emax: 'इमैक्स एरिना',
+            tab_creator: 'क्रिएटर स्टूडियो',
+            ai_title: 'शिक्षा न्यूरो-इंजन v7.5',
+            voice_off: 'वॉइस एआई: बंद',
+            voice_on: 'वॉइस एआई: चालू',
+            reset: 'रीसेट',
+            welcome: 'नमस्ते! मैं मल्लिक 7G शिक्षा न्यूरल नेटवर्क से जुड़ा हूँ। अपना प्रश्न पूछें।',
+            upload_btn: 'फ़ाइल अपलोड',
+            chat_placeholder: 'अपना प्रश्न यहाँ लिखें...',
+            vid_title: 'वैश्विक सकारात्मक मानवता वीडियो हब',
+            peer_title: 'वैश्विक सहकर्मी समस्या समाधान समूह',
+            emax_title: 'इमैक्स क्वांटम लेवल क्विज़ एरिना',
+            settings_title: 'एआई इंजन सेटिंग्स',
+            save: 'सहेजें',
+            cancel: 'रद्द करें',
+            close: 'बंद करें'
+        },
+        bn: {
+            app_name: 'শিক্ষা গ্লোবাল এআই',
+            app_dev: 'নিরজ মল্লিক দ্বারা নির্মিত (মল্লিক গ্রুপ)',
+            neural_online: '৭জি নিউরাল কোর: অনলাইন',
+            install_btn: 'ওয়ান-ট্যাপ ইনস্টল',
+            gate_title: 'শিক্ষা গ্লোবাল এআই — ৭জি গেট',
+            gate_sub: 'কোয়ান্টাম কী জেন v7.5 • সুরক্ষিত অ্যাক্সেস পোর্টাল',
+            lbl_person_id: 'শিক্ষার্থী / ক্রিয়েটর আইডি',
+            lbl_email: 'জিমেইল ঠিকানা',
+            lbl_phone: 'ফোন / হোয়াটসঅ্যাপ নম্বর',
+            bio_face: 'ফেস স্ক্যান',
+            bio_fp: 'ফিঙ্গারপ্রিন্ট',
+            btn_unlock: 'কোয়ান্টাম সিস্টেম আনলক করুন',
+            btn_onetap: 'এক-ট্যাপ তাৎক্ষণিক খুলুন',
+            tab_ai: 'এআই কোচিং',
+            tab_videos: 'মানবতা ভিডিও',
+            tab_peer: 'পিয়ার সলভিং',
+            tab_emax: 'ইম্যাক্স এরিনা',
+            tab_creator: 'ক্রিয়েটর স্টুডিও',
+            ai_title: 'শিক্ষা নিউরো-ইঞ্জিন v7.5',
+            voice_off: 'ভয়েস এআই: বন্ধ',
+            voice_on: 'ভয়েস এআই: চালু',
+            reset: 'রিসেট',
+            welcome: 'স্বাগতম! আমি মল্লিক ৭জি শিক্ষা নিউরাল নেটওয়ার্কের সাথে সংযুক্ত। আপনার প্রশ্ন করুন।',
+            upload_btn: 'ফাইল আপলোড',
+            chat_placeholder: 'আপনার প্রশ্ন এখানে লিখুন...',
+            vid_title: 'গ্লোবাল পজিটিভ হিউম্যানিটি ভিডিও হাব',
+            peer_title: 'গ্লোবাল পিয়ার প্রবলেম-সলভিং গ্রুপ',
+            emax_title: 'ইম্যাক্স কোয়ান্টাম লেভেল কুইজ এরিনা',
+            settings_title: 'এআই ইঞ্জিন সেটিংস',
+            save: 'সংরক্ষণ',
+            cancel: 'বাতিল',
+            close: 'বন্ধ'
+        },
+        ar: {
+            app_name: 'سيكشيا جلوبال للذكاء الاصطناعي',
+            app_dev: 'تطوير نيراج ماليك (مجموعة ماليك)',
+            neural_online: 'النواة العصبية 7G: متصل',
+            install_btn: 'تثبيت بنقرة واحدة',
+            gate_title: 'بوابة سيكشيا 7G الآمنة',
+            gate_sub: 'مولد المفاتيح الكمومية v7.5',
+            lbl_person_id: 'معرف الطالب / المبدع',
+            lbl_email: 'البريد الإلكتروني',
+            lbl_phone: 'رقم الهاتف / واتساب',
+            bio_face: 'مسح الوجه',
+            bio_fp: 'بصمة الإصبع',
+            btn_unlock: 'فتح النظام الكمومي',
+            btn_onetap: 'فتح فوري بنقرة واحدة',
+            tab_ai: 'التدريب الذكي',
+            tab_videos: 'فيديوهات الإنسانية',
+            tab_peer: 'حلول الأقران',
+            tab_emax: 'ساحة EMAX',
+            tab_creator: 'استوديو المبدعين',
+            ai_title: 'محرك سيكشيا العصبي v7.5',
+            voice_off: 'الصوت: متوقف',
+            voice_on: 'الصوت: مفعّل',
+            reset: 'إعادة',
+            welcome: 'مرحباً! أنا متصل بشبكة ماليك 7G التعليمية. اطرح سؤالك.',
+            upload_btn: 'رفع ملف',
+            chat_placeholder: 'اكتب سؤالك هنا...',
+            vid_title: 'مركز فيديوهات الإنسانية الإيجابية',
+            peer_title: 'مجموعة حل المشكلات العالمية',
+            emax_title: 'ساحة اختبارات EMAX الكمومية',
+            settings_title: 'إعدادات محرك الذكاء',
+            save: 'حفظ',
+            cancel: 'إلغاء',
+            close: 'إغلاق'
+        }
+    };
+
+    function t(key) {
+        const dict = translations[state.lang] || translations.en;
+        return dict[key] !== undefined ? dict[key] : (translations.en[key] !== undefined ? translations.en[key] : key);
+    }
+
+    function changeLang(lang) {
+        state.lang = translations[lang] ? lang : 'en';
+        const dict = translations[state.lang];
+        const fallback = translations.en;
+
+        $$('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            const value = dict[key] !== undefined ? dict[key] : fallback[key];
+            if (value !== undefined) el.textContent = value;
+        });
+        $$('[data-i18n-ph]').forEach(el => {
+            const key = el.getAttribute('data-i18n-ph');
+            const value = dict[key] !== undefined ? dict[key] : fallback[key];
+            if (value !== undefined) el.placeholder = value;
+        });
+
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        $('#mic-status-text').textContent = state.voiceActive ? t('voice_on') : t('voice_off');
+        showToast('Language updated · ' + state.lang.toUpperCase(), 'info');
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 4. PWA manifest + install
+     * ------------------------------------------------------------------ */
+    const manifestData = {
+        name: 'Sikshya Global AI Creator Studio',
+        short_name: 'Sikshya AI',
+        start_url: location.href.split('#')[0],
+        scope: './',
+        display: 'standalone',
+        background_color: '#050912',
+        theme_color: '#050912',
+        description: 'Free universal education AI & creator studio by Niraj Mallik.',
+        icons: [
+            {
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23050912'/%3E%3Ccircle cx='96' cy='96' r='18' fill='%23ffd700'/%3E%3Cellipse cx='96' cy='96' rx='70' ry='30' fill='none' stroke='%2300f2fe' stroke-width='8'/%3E%3Cellipse cx='96' cy='96' rx='30' ry='70' fill='none' stroke='%2300f2fe' stroke-width='8'/%3E%3C/svg%3E",
+                sizes: '192x192',
+                type: 'image/svg+xml',
+                purpose: 'any maskable'
+            }
+        ]
+    };
+    try {
+        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+        $('#dynamicPWAManifest').setAttribute('href', URL.createObjectURL(blob));
+    } catch (e) {}
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        showToast('App is ready — one-tap install available.', 'info');
+    });
+
+    function triggerOneTapInstall() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choice) => {
+                showToast(choice.outcome === 'accepted'
+                    ? 'Sikshya AI successfully installed!'
+                    : 'Installation dismissed.', choice.outcome === 'accepted' ? 'success' : 'info');
+                deferredPrompt = null;
+            }).catch(() => { deferredPrompt = null; });
+        } else if (window.matchMedia('(display-mode: standalone)').matches) {
+            showToast('Already running as an installed app.', 'info');
+        } else {
+            showToast('Use your browser menu → "Add to Home Screen".', 'info');
+        }
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 5. Splash
+     * ------------------------------------------------------------------ */
+    (function runSplash() {
+        const splash = $('#mallik-splash');
+        const status = $('#splash-status');
+        const bar = $('#splash-progress');
+        const steps = [
+            'SYNCING MALLIK 7G NODES...',
+            'LOADING CREATOR STUDIO...',
+            'ESTABLISHING NEURAL LINK...',
+            '7G HUMANITY ARCHITECTURE ONLINE.'
+        ];
+        let i = 0;
+        const timer = setInterval(() => {
+            if (i < steps.length) {
+                status.textContent = steps[i];
+                bar.style.width = Math.round(((i + 1) / steps.length) * 100) + '%';
+                i++;
+            } else {
+                clearInterval(timer);
+                splash.classList.add('is-hidden');
+                setTimeout(() => splash.remove(), 800);
+            }
+        }, 420);
+    })();
+
+    /* ------------------------------------------------------------------ *
+     * 6. Clock (NPT)
+     * ------------------------------------------------------------------ */
+    function updateTime() {
+        const now = new Date();
+        const npt = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 5.75 * 3600000);
+        $('#clock-npt').textContent = npt.toLocaleTimeString('en-GB') + ' NPT';
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    /* ------------------------------------------------------------------ *
+     * 7. Gate
+     * ------------------------------------------------------------------ */
+    function verifyBio(type) {
+        const btn = type === 'face' ? $('#btn-face') : $('#btn-fp');
+        const label = type === 'face' ? 'Face Verified' : 'FP Verified';
+        btn.classList.add('border-cyan-500', 'bg-cyan-500/10', 'text-cyan-400');
+        btn.innerHTML = '<i class="fa-solid fa-check-circle text-cyan-400 mr-1"></i> ' + label;
+        showToast(label, 'success');
+    }
+
+    function unlockSystem(instant) {
+        const id = $('#reg-id').value.trim();
+        const email = $('#reg-email').value.trim();
+        const phone = $('#reg-phone').value.trim();
+
+        if (!instant) {
+            if (!id) { showToast('Please enter your Student / Creator ID.', 'error'); $('#reg-id').focus(); return; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+                showToast('Please enter a valid email address.', 'error'); $('#reg-email').focus(); return;
+            }
+            if (!/^\+?[\d\s\-()]{7,20}$/.test(phone)) {
+                showToast('Please enter a valid phone number.', 'error'); $('#reg-phone').focus(); return;
+            }
+        }
+
+        $('#quantum-gate').classList.add('hidden');
+        $('#app-main').classList.remove('hidden');
+        showToast('Quantum System Unlocked — welcome, ' + (id || 'Learner') + '!', 'success');
+        setTimeout(() => $('#user-input').focus(), 400);
+    }
+
+    function lockSystem() {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        $('#app-main').classList.add('hidden');
+        $('#quantum-gate').classList.remove('hidden');
+        showToast('System locked.', 'info');
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 8. Tabs
+     * ------------------------------------------------------------------ */
+    function setTab(tab) {
+        $$('.nav-tab').forEach(btn => {
+            const isActive = btn.dataset.tab === tab;
+            const isCreator = btn.dataset.tab === 'creator';
+            btn.classList.remove('nav-tab-active', 'is-creator');
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+            if (isActive) {
+                btn.className = 'nav-tab nav-tab-active px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all'
+                              + (isCreator ? ' is-creator' : '');
+            } else {
+                btn.className = isCreator
+                    ? 'nav-tab bg-purple-600/20 border border-purple-500/40 text-purple-300 font-bold px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all'
+                    : 'nav-tab bg-slate-800/50 hover:bg-slate-800 text-slate-400 font-bold px-4 py-2.5 rounded-2xl text-xs whitespace-nowrap transition-all';
+            }
+        });
+
+        $$('#app-main > section').forEach(s => s.classList.add('hidden'));
+        const target = $('#view-' + tab);
+        if (target) target.classList.remove('hidden');
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 9. Arithmetic engine (safe recursive-descent — no eval)
+     * ------------------------------------------------------------------ */
+    function evalMath(src) {
+        const s = String(src).replace(/\s+/g, '');
+        let i = 0;
+        const peek = () => s[i];
+
+        function expr() {
+            let v = term();
+            while (peek() === '+' || peek() === '-') {
+                const op = s[i++];
+                const r = term();
+                v = op === '+' ? v + r : v - r;
+            }
+            return v;
+        }
+        function term() {
+            let v = unary();
+            while (peek() === '*' || peek() === '/' || peek() === '%') {
+                const op = s[i++];
+                const r = unary();
+                v = op === '*' ? v * r : op === '/' ? v / r : v % r;
+            }
+            return v;
+        }
+        function unary() {
+            if (peek() === '-') { i++; return -unary(); }
+            if (peek() === '+') { i++; return unary(); }
+            return power();
+        }
+        function power() {
+            const base = atom();
+            if (peek() === '^') { i++; return Math.pow(base, unary()); }
+            return base;
+        }
+        function atom() {
+            if (peek() === '(') {
+                i++;
+                const v = expr();
+                if (peek() === ')') i++;
+                return v;
+            }
+            const start = i;
+            while (i < s.length && /[\d.]/.test(s[i])) i++;
+            if (start === i) throw new Error('bad token');
+            const num = parseFloat(s.slice(start, i));
+            if (isNaN(num)) throw new Error('bad number');
+            return num;
+        }
+
+        const value = expr();
+        if (i !== s.length) throw new Error('trailing input');
+        return value;
+    }
+
+    function extractMath(text) {
+        const cleaned = text
+            .replace(/[?？=]/g, '')
+            .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+            .trim();
+        if (!cleaned || cleaned.length > 80) return null;
+        if (!/^[\d\s+\-*/^().%]+$/.test(cleaned)) return null;
+        if (!/\d/.test(cleaned)) return null;
+        try {
+            const value = evalMath(cleaned);
+            if (!isFinite(value)) return null;
+            const rounded = Math.round(value * 1e10) / 1e10;
+            return { expr: cleaned.replace(/\*/g, ' × ').replace(/\//g, ' ÷ '), value: rounded };
+        } catch (e) {
+            return null;
+        }
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 10. Offline tutor knowledge base
+     * ------------------------------------------------------------------ */
+    const KB = [
+        {
+            re: /photosynthes/i,
+            a: '**Photosynthesis** converts light energy into chemical energy.\n\n**Equation:** 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂\n\n**Two stages:**\n1. *Light reactions* (thylakoid membrane) — water is split, O₂ released, ATP + NADPH produced.\n2. *Calvin cycle* (stroma) — CO₂ is fixed into glucose using ATP and NADPH.\n\n**Exam tip:** Chlorophyll absorbs red and blue light and reflects green — that is why leaves look green.'
+        },
+        {
+            re: /newton.{0,12}(law|motion)|laws? of motion/i,
+            a: '**Newton\'s Three Laws of Motion**\n\n1. **Inertia** — an object stays at rest or in uniform motion unless a net external force acts (F_net = 0 ⇒ a = 0).\n2. **F = ma** — acceleration is proportional to net force and inversely proportional to mass.\n3. **Action–Reaction** — every force has an equal and opposite partner on a *different* body.\n\n**Worked example:** a 5 kg mass pushed with 20 N ⇒ a = F/m = 20/5 = **4 m/s²**.'
+        },
+        {
+            re: /quadratic|ax2|ax\^2/i,
+            a: '**Quadratic formula** for ax² + bx + c = 0 (a ≠ 0):\n\n**x = (−b ± √(b² − 4ac)) / 2a**\n\n**Discriminant D = b² − 4ac**\n• D > 0 → two real roots\n• D = 0 → one repeated root\n• D < 0 → two complex roots\n\n**Example:** x² − 5x + 6 = 0 ⇒ D = 25 − 24 = 1 ⇒ x = (5 ± 1)/2 ⇒ **x = 3 or x = 2**.'
+        },
+        {
+            re: /pythagor|right triangle|hypotenuse/i,
+            a: '**Pythagorean theorem:** in a right triangle, **a² + b² = c²**, where c is the hypotenuse.\n\n**Example:** legs 3 and 4 ⇒ c = √(9 + 16) = √25 = **5**.\n\n**Converse:** if a² + b² = c² holds, the triangle is right-angled.'
+        },
+        {
+            re: /entangle|quantum/i,
+            a: '**Quantum entanglement** — two or more particles share a single joint quantum state; measuring one instantly constrains the other, regardless of distance.\n\n**Key points:**\n• It is *not* faster-than-light signalling — no information travels.\n• Bell\'s theorem (and 2022 Nobel Prize experiments) confirm correlations exceed any local hidden-variable model.\n• Used in quantum cryptography, teleportation protocols and quantum computing.\n\n**Remember:** "non-local correlation, not non-local communication."'
+        },
+        {
+            re: /derivative|differentiat/i,
+            a: '**Differentiation essentials**\n\n• Power rule: d/dx xⁿ = n·xⁿ⁻¹\n• Product: (uv)′ = u′v + uv′\n• Quotient: (u/v)′ = (u′v − uv′)/v²\n• Chain: d/dx f(g(x)) = f′(g(x))·g′(x)\n\n**Example:** d/dx (3x⁴) = 12x³.  d/dx sin(2x) = 2cos(2x).'
+        },
+        {
+            re: /mitochondri|cell powerhouse/i,
+            a: '**Mitochondria** are the site of aerobic respiration and ATP production.\n\n• Inner membrane folds = *cristae* → large surface area for the electron transport chain.\n• Matrix hosts the Krebs cycle.\n• Has its own circular DNA and ribosomes (endosymbiotic theory).\n\n**Exam line:** "Mitochondria are the powerhouse of the cell because they convert glucose and oxygen into ATP."'
+        },
+        {
+            re: /online earn|freelanc|income|money online/i,
+            a: '**A realistic online-earning framework**\n\n1. **Pick one skill** you can prove: writing, design, coding, tutoring, video editing.\n2. **Build 3 portfolio pieces** before you pitch anyone.\n3. **Choose one channel** — freelance marketplace, local businesses, or content — and go deep for 90 days.\n4. **Price on value, not hours.** Start low only to collect testimonials.\n5. **Reinvest 20%** into tools/learning; track every rupee/dollar in a simple sheet.\n\n⚠️ Any "guaranteed returns" scheme is a red flag. Real income compounds slowly.'
+        },
+        {
+            re: /study plan|how (to|do i) study|exam prep|focus/i,
+            a: '**Evidence-based study protocol**\n\n1. **Active recall** — close the book and write what you remember. Testing beats re-reading.\n2. **Spaced repetition** — review at day 1, 3, 7, 21.\n3. **Pomodoro** — 25 min focus / 5 min break, 4 rounds then a long break.\n4. **Interleave** subjects instead of blocking one for hours.\n5. **Sleep 7–9 h** — consolidation happens during sleep, not during cramming.\n\n**Tonight:** pick one topic, write 10 questions from memory, then check your notes.'
+        }
+    ];
+
+    function localAnswer(query) {
+        const math = extractMath(query);
+        if (math) {
+            return '**Computed by the 7G math core**\n\n`' + math.expr + '` = **' + math.value + '**\n\n' +
+                   'Show your working step by step in exams — the method carries marks even when the final number is right.';
+        }
+        for (const item of KB) {
+            if (item.re.test(query)) return item.a;
+        }
+        const topic = query.trim().replace(/\s+/g, ' ').slice(0, 90);
+        return '**Study framework for: "' + topic + '"**\n\n' +
+               '1. **Define it** — write the concept in one sentence without looking at notes.\n' +
+               '2. **Break it down** — list the 3 key ideas or formula pieces involved.\n' +
+               '3. **Worked example** — solve one problem fully, then redo it from memory.\n' +
+               '4. **Test yourself** — create 5 questions and answer them closed-book.\n' +
+               '5. **Teach it** — explain it aloud as if to a classmate; gaps become obvious.\n\n' +
+               '*Tip: add a Gemini API key in ⚙ Settings for full cloud-grade explanations on any topic.*';
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 11. Chat
+     * ------------------------------------------------------------------ */
+    const SYS_PROMPT = 'You are Sikshya Global AI, an expert universal education tutor developed by Niraj Mallik (Mallik Group 7G Architecture). Provide clear, empowering, academically accurate explanations. Use short paragraphs, bold key terms, and step-by-step working for maths and science.';
+
+    function pushChat(html) {
+        const box = $('#chat-box');
+        const wrap = document.createElement('div');
+        wrap.innerHTML = html;
+        while (wrap.firstChild) box.appendChild(wrap.firstChild);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function toggleVoiceAI() {
+        state.voiceActive = !state.voiceActive;
+        const btn = $('#voice-toggle-btn');
+        const text = $('#mic-status-text');
+        const icon = $('#mic-icon');
+
+        if (state.voiceActive) {
+            btn.className = 'bg-cyan-500/20 border border-cyan-500 text-cyan-300 text-[11px] px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors';
+            icon.className = 'fa-solid fa-microphone text-cyan-400';
+            text.textContent = t('voice_on');
+            speakText('Voice AI is now active.');
+        } else {
+            btn.className = 'bg-slate-800 hover:bg-slate-700 text-cyan-400 text-[11px] px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors';
+            icon.className = 'fa-solid fa-microphone-slash';
+            text.textContent = t('voice_off');
+            if ('speechSynthesis' in window) speechSynthesis.cancel();
+        }
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+            showToast('Speech synthesis is not supported here.', 'error');
+            return;
+        }
+        speechSynthesis.cancel();
+        const clean = String(text).replace(/[*_#`>]/g, '').slice(0, 700);
+        const u = new SpeechSynthesisUtterance(clean);
+        const langMap = { en: 'en-US', ne: 'ne-NP', hi: 'hi-IN', bn: 'bn-BD', ar: 'ar-AE' };
+        u.lang = langMap[state.lang] || 'en-US';
+        const voices = speechSynthesis.getVoices() || [];
+        const match = voices.find(v => v.lang === u.lang) ||
+                      voices.find(v => v.lang.slice(0, 2) === u.lang.slice(0, 2));
+        if (match) u.voice = match;
+        u.rate = 1; u.pitch = 1;
+        speechSynthesis.speak(u);
+    }
+    if ('speechSynthesis' in window) {
+        speechSynthesis.getVoices();
+        speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+    }
+
+    function clearChat() {
+        $('#chat-box').innerHTML =
+            '<div class="bg-slate-800/50 p-4 md:p-5 rounded-2xl border-l-4 border-cyan-500 shadow-lg">' +
+                '<p class="font-bold text-cyan-400 text-xs tracking-wide">SIKSHYA AI (7G SOUL)</p>' +
+                '<p class="mt-2 text-slate-300 leading-relaxed">' + escapeHTML(t('welcome')) + '</p>' +
+            '</div>';
+        showToast('Chat session reset.', 'info');
+    }
+
+    function triggerFileUpload() { $('#hidden-file-input').click(); }
+
+    function handleFileUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        pushChat(
+            '<div class="flex justify-end"><div class="bg-cyan-600 text-white px-3.5 py-2.5 rounded-2xl text-xs max-w-[80%] break-all">' +
+                '<i class="fa-solid fa-paperclip mr-1"></i>' + escapeHTML(file.name) +
+            '</div></div>'
+        );
+
+        const isImage = file.type.startsWith('image/');
+        const isText = /\.(txt|md|csv|json|log|js|css|html?)$/i.test(file.name) || file.type.startsWith('text/');
+
+        if (isImage) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                pushChat(
+                    '<div class="bg-slate-800/50 p-4 rounded-2xl border-l-4 border-cyan-500 text-xs space-y-2">' +
+                        '<p class="font-bold text-cyan-400 text-[10px] tracking-wider uppercase">SIKSHYA AI · VISION</p>' +
+                        '<img src="' + reader.result + '" alt="Uploaded reference" class="rounded-xl max-h-56 border border-slate-700">' +
+                        '<p class="text-slate-300">Image received. Describe what you want solved — a diagram, a question number, or the equation shown.</p>' +
+                    '</div>'
+                );
+            };
+            reader.readAsDataURL(file);
+            showToast('Image loaded.', 'success');
+            e.target.value = '';
+            return;
+        }
+
+        if (isText) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const content = String(reader.result).slice(0, 1200);
+                pushChat(
+                    '<div class="bg-slate-800/50 p-4 rounded-2xl border-l-4 border-cyan-500 text-xs space-y-2">' +
+                        '<p class="font-bold text-cyan-400 text-[10px] tracking-wider uppercase">SIKSHYA AI · FILE PARSED</p>' +
+                        '<pre class="whitespace-pre-wrap text-slate-300 max-h-52 overflow-y-auto font-mono text-[11px]">' +
+                            escapeHTML(content) + (String(reader.result).length > 1200 ? '\n…' : '') +
+                        '</pre>' +
+                        '<p class="text-slate-400">Ask me anything about this file.</p>' +
+                    '</div>'
+                );
+            };
+            reader.readAsText(file);
+            showToast('File parsed successfully.', 'success');
+        } else {
+            pushChat(
+                '<div class="bg-slate-800/50 p-4 rounded-2xl border-l-4 border-amber-500 text-xs text-slate-300">' +
+                    'This file type cannot be read in the browser. Try .txt, .md, .csv, .json or an image.' +
+                '</div>'
+            );
+            showToast('Unsupported file type.', 'error');
+        }
+        e.target.value = '';
+    }
+
+    async function askGemini(question) {
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' +
+                    encodeURIComponent(state.model) + ':generateContent?key=' + encodeURIComponent(state.apiKey);
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: question }] }],
+                systemInstruction: { parts: [{ text: SYS_PROMPT }] },
+                generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+            })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const parts = data && data.candidates && data.candidates[0] &&
+                      data.candidates[0].content && data.candidates[0].content.parts;
+        const text = (parts || []).map(p => p.text || '').filter(Boolean).join('\n').trim();
+        if (!text) throw new Error('Empty response');
+        return text;
+    }
+
+    async function askAI() {
+        const input = $('#user-input');
+        const query = input.value.trim();
+        if (!query) return;
+
+        input.value = '';
+        pushChat(
+            '<div class="flex justify-end"><div class="bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-3.5 py-2.5 rounded-2xl text-xs max-w-[80%] shadow-md break-words">' +
+                escapeHTML(query) +
+            '</div></div>'
+        );
+
+        const loaderId = 'loader-' + Date.now();
+        pushChat(
+            '<div id="' + loaderId + '" class="bg-slate-800/40 p-3 rounded-2xl border-l-4 border-emerald-500 text-xs flex items-center gap-2">' +
+                '<i class="fa-solid fa-microchip text-emerald-400 animate-spin"></i>' +
+                '<span>Mallik 7G Neuro-Engine analysing…</span>' +
+                '<span class="typing-dots ml-1"><span></span><span></span><span></span></span>' +
+            '</div>'
+        );
+
+        let answer = '';
+        let source = 'OFFLINE NEURAL CORE';
+
+        if (state.apiKey) {
+            try {
+                answer = await askGemini(query);
+                source = 'GEMINI LIVE · ' + state.model;
+            } catch (err) {
+                answer = null;
+            }
+        }
+
+        if (!answer) {
+            await new Promise(r => setTimeout(r, 420));
+            answer = localAnswer(query);
+        }
+
+        const loader = document.getElementById(loaderId);
+        if (loader) loader.remove();
+
+        pushChat(
+            '<div class="bg-slate-800/50 p-4 rounded-2xl border-l-4 border-cyan-500 text-xs space-y-2">' +
+                '<p class="font-bold text-cyan-400 text-[10px] tracking-wider uppercase"><i class="fa-solid fa-brain"></i> ' + escapeHTML(source) + '</p>' +
+                '<div class="text-slate-200 leading-relaxed">' + formatMarkdown(answer) + '</div>' +
+            '</div>'
+        );
+
+        if (state.voiceActive) speakText(answer);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 12. Peer chat
+     * ------------------------------------------------------------------ */
+    const PEER_REPLIES = [
+        ['Aarav N. · India', 'Great question! Let\'s break the derivation into three steps.'],
+        ['Sita K. · Nepal', 'I solved a similar one yesterday — check the formula sheet first.'],
+        ['Maya T. · UAE', 'Try drawing the free-body diagram, it makes it obvious.'],
+        ['Daniel O. · Kenya', 'Posting my working in a moment — the key is the substitution.']
+    ];
+
+    function sendPeerMsg() {
+        const input = $('#peer-input');
+        const box = $('#peer-box');
+        const text = input.value.trim();
+        if (!text) return;
+
+        const mine = document.createElement('div');
+        mine.className = 'p-3 bg-slate-950 rounded-xl border border-emerald-500/20';
+        mine.innerHTML = '<p class="font-bold text-emerald-400 mb-1">You · Student</p>' +
+                         '<p class="text-slate-300 break-words">' + escapeHTML(text) + '</p>';
+        box.appendChild(mine);
+        input.value = '';
+        box.scrollTop = box.scrollHeight;
+
+        const [name, reply] = PEER_REPLIES[state.peerIndex++ % PEER_REPLIES.length];
+        setTimeout(() => {
+            const node = document.createElement('div');
+            node.className = 'p-3 bg-slate-950 rounded-xl';
+            node.innerHTML = '<p class="font-bold text-cyan-400 mb-1">' + escapeHTML(name) + '</p>' +
+                             '<p class="text-slate-300">' + escapeHTML(reply) + '</p>';
+            box.appendChild(node);
+            box.scrollTop = box.scrollHeight;
+        }, 700);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 13. EMAX quiz
+     * ------------------------------------------------------------------ */
+    const QUIZ_BANK = [
+        {
+            q: 'What is the core principle governing quantum entanglement?',
+            options: [
+                'Classical Newtonian gravity vectoring',
+                'Non-local state correlation between particles',
+                'Thermal dissipation of subatomic particles'
+            ],
+            correct: 1,
+            explain: 'Entangled particles share one joint quantum state — measuring one instantly constrains the other, with no information travelling.'
+        },
+        {
+            q: 'If f(x) = 3x⁴, what is f′(x)?',
+            options: ['12x³', '3x³', '4x³'],
+            correct: 0,
+            explain: 'Power rule: d/dx xⁿ = n·xⁿ⁻¹ ⇒ d/dx 3x⁴ = 12x³.'
+        },
+        {
+            q: 'The discriminant of x² − 5x + 6 = 0 is:',
+            options: ['1', '−1', '49'],
+            correct: 0,
+            explain: 'D = b² − 4ac = 25 − 24 = 1, so the roots are real and distinct (x = 2 and x = 3).'
+        },
+        {
+            q: 'In photosynthesis, oxygen is released during:',
+            options: ['The Calvin cycle', 'The light reactions', 'Glycolysis'],
+            correct: 1,
+            explain: 'Water is split (photolysis) in the thylakoid membrane during the light reactions, releasing O₂.'
+        },
+        {
+            q: 'Newton\'s third law states that action and reaction forces:',
+            options: [
+                'Act on the same body and cancel out',
+                'Act on different bodies and are equal in magnitude',
+                'Only exist in contact forces'
+            ],
+            correct: 1,
+            explain: 'They are equal in magnitude and opposite in direction, but act on two different bodies — so they never cancel on one object.'
+        },
+        {
+            q: 'A 5 kg mass is pushed with a net force of 20 N. Its acceleration is:',
+            options: ['4 m/s²', '0.25 m/s²', '100 m/s²'],
+            correct: 0,
+            explain: 'F = ma ⇒ a = F/m = 20/5 = 4 m/s².'
+        }
+    ];
+
+    const LEVEL_TITLES = ['Quantum Novice', 'Quantum Scholar', 'Quantum Adept', 'Quantum Master', '7G Quantum Architect'];
+
+    function renderQuestion() {
+        const q = QUIZ_BANK[state.quiz.i % QUIZ_BANK.length];
+        state.quiz.locked = false;
+
+        $('#quiz-question').textContent = q.q;
+        const levelTitle = LEVEL_TITLES[Math.min(state.quiz.level - 1, LEVEL_TITLES.length - 1)];
+        $('#quiz-level-label').textContent = 'LEVEL ' + state.quiz.level + ' · ' + levelTitle;
+        $('#quiz-score-label').textContent = 'Score: ' + state.quiz.score;
+
+        const opts = $('#quiz-options');
+        opts.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left p-3 bg-slate-950 hover:border-cyan-500 border border-slate-800 rounded-xl text-xs text-slate-300 cursor-pointer transition-all';
+            btn.innerHTML = '<span class="font-mono text-cyan-500 mr-2">' + String.fromCharCode(65 + idx) + ')</span>' + escapeHTML(opt);
+            btn.addEventListener('click', () => answerQuiz(idx, btn));
+            opts.appendChild(btn);
+        });
+
+        $('#quiz-feedback').classList.add('hidden');
+        $('#quiz-next').classList.add('hidden');
+    }
+
+    function answerQuiz(choice, btn) {
+        if (state.quiz.locked) return;
+        state.quiz.locked = true;
+
+        const q = QUIZ_BANK[state.quiz.i % QUIZ_BANK.length];
+        const correct = choice === q.correct;
+        const buttons = $$('#quiz-options button');
+
+        buttons.forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === q.correct) b.className = 'w-full text-left p-3 bg-emerald-500/15 border border-emerald-500 rounded-xl text-xs text-emerald-300 transition-all';
+            else if (idx === choice) b.className = 'w-full text-left p-3 bg-rose-500/15 border border-rose-500 rounded-xl text-xs text-rose-300 transition-all';
+            else b.className = 'w-full text-left p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-500 transition-all';
+        });
+
+        if (correct) {
+            state.quiz.streak++;
+            state.quiz.score += 100 + (state.quiz.streak - 1) * 25;
+            state.quiz.level = 1 + Math.floor(state.quiz.score / 200);
+            showToast('Correct! +' + (100 + (state.quiz.streak - 1) * 25) + ' points', 'success');
+        } else {
+            state.quiz.streak = 0;
+            showToast('Not quite — read the explanation.', 'error');
+        }
+
+        $('#quiz-score-label').textContent = 'Score: ' + state.quiz.score;
+        const levelTitle = LEVEL_TITLES[Math.min(state.quiz.level - 1, LEVEL_TITLES.length - 1)];
+        $('#quiz-level-label').textContent = 'LEVEL ' + state.quiz.level + ' · ' + levelTitle;
+
+        const fb = $('#quiz-feedback');
+        fb.className = 'mt-4 p-3 rounded-xl text-xs leading-relaxed border ' +
+            (correct ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300' : 'bg-rose-500/10 border-rose-500/40 text-rose-300');
+        fb.innerHTML = '<strong>' + (correct ? '✓ Correct' : '✗ Not quite') + '</strong><br>' + escapeHTML(q.explain);
+        fb.classList.remove('hidden');
+        $('#quiz-next').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+        state.quiz.i++;
+        renderQuestion();
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 14. Procedural AI artwork (deterministic SVG)
+     * ------------------------------------------------------------------ */
+    function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+    }
+    function mulberry32(a) {
+        return function () {
+            a |= 0; a = (a + 0x6D2B79F5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function generateArt(prompt) {
+        const seed = hashString(prompt || 'himalayan quantum classroom');
+        const rnd = mulberry32(seed);
+        const W = 640, H = 360;
+
+        const h1 = Math.floor(rnd() * 360);
+        const h2 = (h1 + 40 + Math.floor(rnd() * 120)) % 360;
+        const h3 = (h1 + 180 + Math.floor(rnd() * 60)) % 360;
+
+        let stars = '';
+        for (let i = 0; i < 60; i++) {
+            const x = (rnd() * W).toFixed(1);
+            const y = (rnd() * H * 0.55).toFixed(1);
+            const r = (rnd() * 1.4 + 0.4).toFixed(2);
+            const o = (rnd() * 0.6 + 0.2).toFixed(2);
+            stars += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffffff" opacity="' + o + '"/>';
+        }
+
+        let ridges = '';
+        const layers = 4;
+        for (let l = 0; l < layers; l++) {
+            const baseY = H * (0.52 + l * 0.12);
+            const amp = H * (0.22 - l * 0.035);
+            let d = 'M0 ' + H + ' L0 ' + baseY.toFixed(1);
+            const steps = 7 + Math.floor(rnd() * 4);
+            for (let s = 1; s <= steps; s++) {
+                const x = (W / steps) * s;
+                const y = baseY - (rnd() * amp);
+                d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
+            }
+            d += ' L' + W + ' ' + H + ' Z';
+            const opacity = (0.35 + l * 0.16).toFixed(2);
+            ridges += '<path d="' + d + '" fill="hsl(' + ((h1 + l * 18) % 360) + ', 55%, ' + (12 + l * 7) + '%)" opacity="' + opacity + '"/>';
+        }
+
+        let orbs = '';
+        for (let i = 0; i < 5; i++) {
+            const cx = (rnd() * W).toFixed(1);
+            const cy = (rnd() * H * 0.7 + 30).toFixed(1);
+            const r = (rnd() * 26 + 8).toFixed(1);
+            const col = 'hsl(' + ((h3 + i * 30) % 360) + ', 90%, 65%)';
+            orbs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + col + '" opacity="0.18"/>';
+        }
+
+        const sunX = (W * (0.25 + rnd() * 0.5)).toFixed(0);
+        const sunY = (H * 0.3).toFixed(0);
+        const sunR = (26 + rnd() * 22).toFixed(0);
+
+        const svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+                '<defs>' +
+                    '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
+                        '<stop offset="0%" stop-color="hsl(' + h1 + ', 70%, 12%)"/>' +
+                        '<stop offset="55%" stop-color="hsl(' + h2 + ', 65%, 22%)"/>' +
+                        '<stop offset="100%" stop-color="hsl(' + h3 + ', 60%, 10%)"/>' +
+                    '</linearGradient>' +
+                    '<radialGradient id="glow">' +
+                        '<stop offset="0%" stop-color="#ffd700" stop-opacity="0.95"/>' +
+                        '<stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>' +
+                    '</radialGradient>' +
+                '</defs>' +
+                '<rect width="' + W + '" height="' + H + '" fill="url(#sky)"/>' +
+                stars + orbs +
+                '<circle cx="' + sunX + '" cy="' + sunY + '" r="' + (sunR * 3) + '" fill="url(#glow)" opacity="0.7"/>' +
+                '<circle cx="' + sunX + '" cy="' + sunY + '" r="' + sunR + '" fill="#ffe066"/>' +
+                ridges +
+                '<rect width="' + W + '" height="' + H + '" fill="url(#sky)" opacity="0.12"/>' +
+            '</svg>';
+
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 15. Creator Studio
+     * ------------------------------------------------------------------ */
+    function generateAIScript() {
+        const topic = ($('#script-topic').value || 'Quantum Life Upgrade & Online Earning').trim();
+        const hooks = [
+            'What if one equation could change how you learn forever?',
+            'Most students memorise. Today, we understand.',
+            'Three minutes from now, this topic will feel simple.',
+            'Stay with me — this is the part everyone gets wrong.'
+        ];
+        const hook = hooks[hashString(topic) % hooks.length];
+
+        const script =
+            '[7G CREATOR AI · SCRIPT]\n' +
+            'TITLE: ' + topic + '\n' +
+            'RUNTIME: ~3 minutes · TONE: warm, confident, teacherly\n\n' +
+            'HOOK (0:00–0:12)\n' + hook + '\n\n' +
+            'PROBLEM (0:12–0:40)\n' +
+            'Most learners meet "' + topic + '" once, feel lost, and never return. The gap is not intelligence — it is structure.\n\n' +
+            'CORE LESSON (0:40–1:50)\n' +
+            '1. Define the idea in one sentence.\n' +
+            '2. Break it into its three moving parts.\n' +
+            '3. Solve one worked example slowly, narrating every decision.\n\n' +
+            'HUMANITARIAN ANGLE (1:50–2:30)\n' +
+            'Knowledge only compounds when it is shared. Teach this to one person this week — a sibling, a classmate, a neighbour.\n\n' +
+            'CALL TO ACTION (2:30–3:00)\n' +
+            'Open Sikshya Global AI, ask one question about ' + topic + ', and post your answer in the Peer Solving group. Stay curious. Stay kind.\n\n' +
+            '— Generated by Sikshya 7G Creator Studio · MIT License';
+
+        $('#script-output').value = script;
+        state.scriptText = script;
+        showToast('AI script generated.', 'success');
+    }
+
+    function generateAIVoice() {
+        const script = ($('#script-output').value || state.scriptText || '').trim();
+        if (!script) { showToast('Generate a script first.', 'error'); return; }
+        if (!('speechSynthesis' in window)) { showToast('Speech synthesis is not supported here.', 'error'); return; }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(script.slice(0, 900));
+        const langMap = { en: 'en-US', ne: 'ne-NP', hi: 'hi-IN', bn: 'bn-BD', ar: 'ar-AE' };
+        u.lang = langMap[state.lang] || 'en-US';
+        u.rate = 1;
+        u.onstart = () => { $('#voice-status').textContent = 'Status: Neural voice speaking…'; };
+        u.onend = () => { $('#voice-status').textContent = 'Status: Voice synthesis complete.'; };
+        speechSynthesis.speak(u);
+        showToast('Neural voice synthesised.', 'success');
+    }
+
+    function stopVoice() {
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
+        $('#voice-status').textContent = 'Status: Playback stopped.';
+    }
+
+    function generateAIImage() {
+        const prompt = ($('#image-prompt').value || 'Futuristic Himalayan Smart Classroom').trim();
+        const dataUrl = generateArt(prompt);
+        state.imageDataUrl = dataUrl;
+        state.imagePrompt = prompt;
+
+        $('#image-preview-box').innerHTML =
+            '<img src="' + dataUrl + '" alt="AI generated artwork for: ' + escapeHTML(prompt) + '" ' +
+                 'class="w-full rounded-xl border border-purple-500/50 mb-1">' +
+            '<span class="text-[10px] text-purple-300">Generated · "' + escapeHTML(prompt) + '"</span>';
+
+        showToast('AI image generated.', 'success');
+    }
+
+    /* ---- Cinematic canvas render ---- */
+    let cinematicRAF = null;
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (ctx.measureText(test).width > maxWidth && line) {
+                lines.push(line);
+                line = w;
+            } else {
+                line = test;
+            }
+        }
+        if (line) lines.push(line);
+        return lines.slice(0, 3);
+    }
+
+    function convertImageToVideo() {
+        if (!state.imageDataUrl) { showToast('Generate an AI image first.', 'error'); return; }
+        const canvas = $('#video-canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { showToast('Canvas not supported.', 'error'); return; }
+
+        const img = new Image();
+        img.onload = () => startCinematic(canvas, ctx, img);
+        img.onerror = () => showToast('Image render failed.', 'error');
+        img.src = state.imageDataUrl;
+    }
+
+    function startCinematic(canvas, ctx, img) {
+        cancelAnimationFrame(cinematicRAF);
+        $('#video-preview-wrap').classList.remove('hidden');
+
+        const W = canvas.width, H = canvas.height;
+        const DURATION = 7000;
+        const start = performance.now();
+        const status = $('#video-render-status');
+        const progress = $('#render-progress');
+        const title = state.imagePrompt || 'Sikshya 7G Cinematic';
+
+        status.textContent = 'Status: Rendering cinematic sequence…';
+        progress.style.width = '0%';
+
+        function frame(now) {
+            const p = Math.min(1, (now - start) / DURATION);
+            const ease = 1 - Math.pow(1 - p, 2);
+
+            ctx.clearRect(0, 0, W, H);
+
+            const zoom = 1 + 0.15 * ease;
+            const scale = Math.max(W / img.width, H / img.height) * zoom;
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            const dx = (W - dw) / 2 - 18 * ease;
+            const dy = (H - dh) / 2 - 12 * ease;
+            ctx.drawImage(img, dx, dy, dw, dh);
+
+            const grad = ctx.createLinearGradient(0, H * 0.4, 0, H);
+            grad.addColorStop(0, 'rgba(5,9,18,0)');
+            grad.addColorStop(1, 'rgba(5,9,18,0.94)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = 'rgba(0,242,254,0.9)';
+            ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('SIKSHYA 7G · CREATOR STUDIO', 22, 30);
+
+            const alpha = Math.min(1, p * 3);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+            const lines = wrapCanvasText(ctx, title, W - 60);
+            lines.forEach((line, i) => ctx.fillText(line, 22, H - 70 + i * 30));
+
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = 'rgba(255,215,0,0.9)';
+            ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Mallik Group · 7G Humanity Architecture', 22, H - 22);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.15)';
+            ctx.fillRect(22, H - 10, W - 44, 3);
+            ctx.fillStyle = '#a855f7';
+            ctx.fillRect(22, H - 10, (W - 44) * p, 3);
+
+            progress.style.width = Math.round(p * 100) + '%';
+
+            if (p < 1) {
+                cinematicRAF = requestAnimationFrame(frame);
+            } else {
+                status.textContent = 'Status: Render complete — cinematic 7G video ready.';
+                showToast('Cinematic video rendered.', 'success');
+            }
+        }
+        cinematicRAF = requestAnimationFrame(frame);
+    }
+
+    function downloadFrame() {
+        const canvas = $('#video-canvas');
+        if (!canvas || !state.imageDataUrl) { showToast('Render a video first.', 'error'); return; }
+        try {
+            const link = document.createElement('a');
+            link.download = 'sikshya-7g-frame-' + Date.now() + '.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Frame downloaded.', 'success');
+        } catch (e) {
+            showToast('Download blocked by browser.', 'error');
+        }
+    }
+
+    function publishToHub() {
+        if (!state.imageDataUrl) { showToast('Generate an image before publishing.', 'error'); return; }
+        state.published.push({
+            title: state.imagePrompt || 'Untitled 7G Creation',
+            image: state.imageDataUrl,
+            date: new Date().toLocaleDateString()
+        });
+        renderPublished();
+        showToast('Published to the Humanity Video Hub.', 'success');
+        setTab('videos');
+    }
+
+    function renderPublished() {
+        const wrap = $('#published-videos');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        state.published.slice().reverse().forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'bg-slate-900 rounded-2xl overflow-hidden border border-purple-500/30';
+            card.innerHTML =
+                '<img src="' + item.image + '" alt="' + escapeHTML(item.title) + '" class="w-full h-32 object-cover">' +
+                '<div class="p-3">' +
+                    '<p class="text-xs font-bold text-white truncate">' + escapeHTML(item.title) + '</p>' +
+                    '<p class="text-[10px] text-slate-400 mt-0.5">Published ' + escapeHTML(item.date) + ' · by You</p>' +
+                '</div>';
+            wrap.appendChild(card);
+        });
+    }
+
+    function playMasterclassVideo() { showToast('Playing 7G Masterclass stream…', 'info'); }
+
+    /* ------------------------------------------------------------------ *
+     * 16. GitHub Publishing
+     * ------------------------------------------------------------------ */
+    const GH_API = 'https://api.github.com';
+    const ghBase = () => '/repos/' + ghConfig.owner + '/' + ghConfig.repo;
+    const ghBranch = () => ghConfig.branch || 'main';
+
+    async function ghApi(method, path, body) {
+        if (!ghConfig.token) throw new Error('No GitHub token saved — open ⚙ Settings');
+        if (!ghConfig.owner || !ghConfig.repo) throw new Error('Owner and repo are required');
+        const res = await fetch(GH_API + path, {
+            method,
+            headers: {
+                'Authorization': 'Bearer ' + ghConfig.token,
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                ...(body ? { 'Content-Type': 'application/json' } : {})
+            },
+            body: body ? JSON.stringify(body) : undefined
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || 'HTTP ' + res.status);
+        }
+        return res.json();
+    }
+
+    async function ghGetFile(path) {
+        return ghApi('GET', ghBase() + '/contents/' + path + '?ref=' + encodeURIComponent(ghBranch()));
+    }
+
+    async function ghPutFile(path, base64, message) {
+        const existing = await ghGetFile(path);
+        const body = { message: message, content: base64, branch: ghBranch() };
+        if (existing && existing.sha) body.sha = existing.sha;
+        const out = await ghApi('PUT', ghBase() + '/contents/' + path, body);
+        return out && out.content ? out.content.html_url : null;
+    }
+
+    async function ghTest() {
+        if (!ghConfig.token) { showToast('Enter a GitHub token first.', 'error'); return; }
+        if (!ghConfig.owner || !ghConfig.repo) { showToast('Owner and repo are required.', 'error'); return; }
+        try {
+            const me = await ghApi('GET', '/user');
+            const repo = await ghApi('GET', ghBase());
+            const canWrite = repo && repo.permissions && repo.permissions.push;
+            showToast('@' + me.login + ' → ' + repo.full_name + (canWrite ? ' · write ✓' : ' · read-only ✗'),
+                      canWrite ? 'success' : 'info');
+        } catch (e) {
+            showToast('GitHub: ' + e.message, 'error');
+        }
+    }
+
+    async function ghPublishArtwork() {
+        if (!ghConfig.token) { showToast('Configure GitHub in ⚙ Settings first.', 'error'); openSettings(); return; }
+        if (!state.imageDataUrl) { showToast('Generate an AI image first.', 'error'); return; }
+
+        try {
+            showToast('Uploading artwork…', 'info');
+
+            let b64, ext;
+            if (state.imageDataUrl.startsWith('data:image/svg+xml')) {
+                b64 = utf8ToB64(decodeURIComponent(state.imageDataUrl.split(',')[1]));
+                ext = 'svg';
+            } else {
+                b64 = state.imageDataUrl.split(',')[1];
+                ext = 'png';
+            }
+
+            const id = Date.now();
+            const imgPath = 'studio/images/' + id + '.' + ext;
+            const url = await ghPutFile(imgPath, b64, 'artwork: ' + (state.imagePrompt || id));
+
+            const manifestPath = 'studio/published.json';
+            const existing = await ghGetFile(manifestPath);
+            let list = [];
+            if (existing && existing.content) {
+                try { list = JSON.parse(b64ToUtf8(existing.content)); } catch (e) { list = []; }
+            }
+            list.push({ id, title: state.imagePrompt || 'Untitled', path: imgPath, url, date: new Date().toISOString() });
+            await ghPutFile(manifestPath, utf8ToB64(JSON.stringify(list, null, 2)), 'gallery: +' + id);
+
+            showToast('Published to GitHub ✓', 'success');
+        } catch (e) {
+            showToast('Publish failed: ' + e.message, 'error');
+        }
+    }
+
+    async function ghPushApp() {
+        if (!ghConfig.token) { showToast('Configure GitHub in ⚙ Settings first.', 'error'); return; }
+        if (!confirm('This will overwrite index.html in your GitHub repo with the currently-served version.\n\nContinue?')) return;
+        try {
+            showToast('Reading current app source…', 'info');
+            const src = await fetch(location.href.split('#')[0], { cache: 'no-store' }).then(r => r.text());
+            const url = await ghPutFile('index.html', utf8ToB64(src), 'deploy: Sikshya Global AI 7G Creator Studio');
+            showToast(url ? 'Pushed ✓ — Pages will rebuild in ~60 s' : 'Pushed ✓', 'success');
+        } catch (e) {
+            showToast('Push failed: ' + e.message + ' (requires http/https, not file://)', 'error');
+        }
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 17. Settings / License
+     * ------------------------------------------------------------------ */
+    function openSettings() {
+        $('#api-key-input').value = state.apiKey;
+        $('#gh-token').value  = ghConfig.token || '';
+        $('#gh-owner').value  = ghConfig.owner || '';
+        $('#gh-repo').value   = ghConfig.repo || '';
+        $('#gh-branch').value = ghConfig.branch || 'main';
+        $('#settings-modal').classList.remove('hidden');
+        $('#settings-modal').classList.add('flex');
+        setTimeout(() => $('#api-key-input').focus(), 100);
+    }
+    function closeSettings() {
+        $('#settings-modal').classList.add('hidden');
+        $('#settings-modal').classList.remove('flex');
+    }
+    function saveSettings() {
+        const key = $('#api-key-input').value.trim();
+        state.apiKey = key;
+
+        ghConfig.token  = $('#gh-token').value.trim();
+        ghConfig.owner  = $('#gh-owner').value.trim();
+        ghConfig.repo   = $('#gh-repo').value.trim();
+        ghConfig.branch = $('#gh-branch').value.trim() || 'main';
+
+        try {
+            if (key) localStorage.setItem(STORAGE_KEY, key);
+            else localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        persistGh();
+
+        closeSettings();
+        showToast(key ? 'Settings saved — live AI enabled.' : 'Settings saved.', 'success');
+    }
+
+    function openLicense() {
+        $('#license-modal').classList.remove('hidden');
+        $('#license-modal').classList.add('flex');
+    }
+
+    /* ------------------------------------------------------------------ *
+     * 18. Keyboard + modals + boot
+     * ------------------------------------------------------------------ */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeSettings();
+            $('#license-modal').classList.add('hidden');
+            $('#license-modal').classList.remove('flex');
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (!$('#app-main').classList.contains('hidden')) $('#user-input').focus();
+        }
+    });
+
+    ['settings-modal', 'license-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => {
+            if (e.target === el) {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            }
+        });
+    });
+
+    ['reg-id', 'reg-email', 'reg-phone'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); unlockSystem(); }
+        });
+    });
+
+    renderQuestion();
+    setTab('coaching');
+
+    /* ------------------------------------------------------------------ *
+     * 19. Public API
+     * ------------------------------------------------------------------ */
+    window.verifyBio = verifyBio;
+    window.unlockSystem = unlockSystem;
+    window.lockSystem = lockSystem;
+    window.setTab = setTab;
+    window.changeLang = changeLang;
+    window.triggerOneTapInstall = triggerOneTapInstall;
+    window.toggleVoiceAI = toggleVoiceAI;
+    window.clearChat = clearChat;
+    window.triggerFileUpload = triggerFileUpload;
+    window.handleFileUpload = handleFileUpload;
+    window.askAI = askAI;
+    window.sendPeerMsg = sendPeerMsg;
+    window.nextQuestion = nextQuestion;
+    window.generateAIScript = generateAIScript;
+    window.generateAIVoice = generateAIVoice;
+    window.stopVoice = stopVoice;
+    window.generateAIImage = generateAIImage;
+    window.convertImageToVideo = convertImageToVideo;
+    window.downloadFrame = downloadFrame;
+    window.publishToHub = publishToHub;
+    window.playMasterclassVideo = playMasterclassVideo;
+    window.openSettings = openSettings;
+    window.closeSettings = closeSettings;
+    window.saveSettings = saveSettings;
+    window.openLicense = openLicense;
+    window.ghTest = ghTest;
+    window.ghPublishArtwork = ghPublishArtwork;
+    window.ghPushApp = ghPushApp;
+})();
+</script>
+</body>
+</html>
