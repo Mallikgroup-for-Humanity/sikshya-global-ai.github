@@ -3,3 +3,6 @@ data/
 .env*
 push.sh
 .env
+
+__pycache__/
+*.tmp
